@@ -18,7 +18,7 @@ services:
         id:
 
 pagination:
-    pagerSize: 5
+    pagerSize: 12
 
 permalinks:
     post: /p/:slug/

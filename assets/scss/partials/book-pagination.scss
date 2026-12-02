@@ -1,0 +1,30 @@
+.book-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem 1.2rem;
+    color: var(--card-text-color-secondary);
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        min-height: 44px;
+        padding-inline: .8rem;
+        color: var(--card-text-color-main);
+    }
+
+    a:hover,
+    a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: .25em;
+    }
+
+    a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}

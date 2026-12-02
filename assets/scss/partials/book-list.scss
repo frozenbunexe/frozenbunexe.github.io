@@ -1,0 +1,93 @@
+.book-heading {
+    flex-wrap: wrap;
+
+    small {
+        margin-inline-start: .5rem;
+        white-space: nowrap;
+        font-size: 1.4rem;
+        font-weight: 400;
+        color: var(--card-text-color-secondary);
+    }
+}
+
+.book-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 3rem;
+    padding: var(--card-padding);
+    background: var(--card-background);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--shadow-l1);
+
+    @include respond(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3.6rem clamp(3rem, 4vw, 6rem);
+    }
+}
+
+.book-entry__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: .6rem 1.6rem;
+    color: var(--card-text-color-main);
+
+    h2 {
+        grid-column: 1;
+        margin: 0;
+        font: 700 2rem/1.45 var(--article-font-family);
+        overflow-wrap: anywhere;
+    }
+    p {
+        grid-column: 1 / -1;
+        margin: 0;
+        font-size: 1.5rem;
+        line-height: 1.6;
+        color: var(--card-text-color-secondary);
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+    img {
+        grid-area: 1 / 2;
+        width: 7rem;
+        height: auto;
+        aspect-ratio: 112 / 88;
+        object-fit: cover;
+        border-radius: .8rem;
+    }
+    &:hover h2, &:focus-visible h2 {
+        color: var(--accent-color-darker);
+        text-decoration: underline;
+        text-underline-offset: .2em;
+        text-decoration-thickness: 1px;
+    }
+
+    @include respond(md) {
+        p { grid-column: 1; }
+        img { grid-row: 1 / span 2; width: clamp(7rem, 7vw, 10rem); }
+    }
+}
+.book-entry__link--illustrated { grid-template-columns: minmax(0, 1fr) auto; }
+
+.book-entry__meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .2rem .65rem;
+    margin-top: .8rem;
+    color: var(--card-text-color-secondary);
+    font-size: 1.4rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+
+    > * + *::before {
+        content: "·" / "";
+        margin-inline-end: .65rem;
+    }
+    a { color: var(--accent-color-darker); }
+    a:hover, a:focus-visible { text-decoration: underline; }
+}

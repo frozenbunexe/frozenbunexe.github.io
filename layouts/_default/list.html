@@ -29,15 +29,20 @@
             {{- end -}}{{- end -}}
         {{- end -}}
 
-    {{- else if eq .Kind "term" -}}
-        {{/* 某个分类下的文章列表：标题 + 右上「返回」+ 文章 */}}
-        <header class="page-head">
-            <h1 class="page-title">{{ .Title }}</h1>
-            <a class="page-back" href="{{ (printf "/%s/" .Type) | relLangURL }}">← 返回</a>
-        </header>
+    {{- else if or (eq .Kind "term") (eq .Section "post") -}}
         {{ $paginator := partial "helper/paginator.html" . }}
-        <section class="article-list">
-            {{ range $paginator.Pages }}{{ partial "article-list/default" . }}{{ end }}
+        <header class="page-head book-heading">
+            <h1 class="page-title">{{ .Title }} <small>{{ $paginator.TotalNumberOfElements }} 篇</small></h1>
+            {{ if eq .Kind "term" }}
+                <a class="page-back" href="{{ .Parent.RelPermalink }}">← 返回{{ if eq .Type "categories" }}分类{{ else }}标签{{ end }}</a>
+            {{ end }}
+        </header>
+        <section class="book-list" aria-label="文章列表">
+            {{ range $paginator.Pages }}
+                {{ partial "article-list/book-entry" (dict "page" . "list" $) }}
+            {{ else }}
+                <p class="list-empty">还没有文章。</p>
+            {{ end }}
         </section>
         {{ partial "pagination.html" . }}
 

@@ -4,7 +4,7 @@
    浅色 = 日落樱花   |   深色 = 雨夜霓虹
    ========================================================= */
 
-:root { --site-max: 1140px; }
+:root { --site-max: clamp(1140px, 78vw, 1280px); }
 
 /* ---------- 字体：思源宋体 + Source Serif 4 ---------- */
 :root {
@@ -114,7 +114,20 @@ a { transition: color .2s ease, background-size .2s ease, opacity .2s ease; }
 :root[data-scheme="dark"] .banner-darkmode svg:nth-of-type(2) { display: inline-flex; }
 
 /* 汉堡：脱离主题的 absolute 定位，回到 actions 流里 */
-.top-banner #toggle-menu { position: static; padding: 0; }
+.top-banner #toggle-menu {
+    position: static; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+    width: 4.2rem; height: 4.2rem;
+}
+.top-banner #toggle-menu:focus-visible { outline: 2px solid currentColor; }
+
+@media (max-width: 400px) {
+    .banner-inner { gap: .6rem; }
+    .banner-brand { flex-shrink: 1; min-width: 0; gap: .6rem; }
+    .banner-title { font-size: 1.7rem; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 360px) {
+    .banner-avatar { display: none; }
+}
 
 /* ---- 导航：移动端抽屉 ---- */
 #main-menu {
@@ -140,7 +153,7 @@ a { transition: color .2s ease, background-size .2s ease, opacity .2s ease; }
 #main-menu .menu-bottom-section { display: none; }   /* 语言/暗色用 banner 右侧按钮 */
 
 /* ---- 导航：桌面横向 ---- */
-@include respond(md) {
+@include respond(lg) {
     .top-banner #toggle-menu, .banner-hamburger { display: none; }
     #main-menu {
         position: static; width: auto; margin: 0 auto;          /* 居中 */
@@ -173,6 +186,7 @@ a { transition: color .2s ease, background-size .2s ease, opacity .2s ease; }
     padding: var(--main-top-padding) 0 6rem;
 }
 .main-container.single-col .main.full-width { width: 100%; }
+.article-page .main-container.single-col { max-width: 1140px; }
 main.main { gap: var(--section-separation); }
 
 /* 首页：容器全宽，分屏模块各自流式约束 */
@@ -228,11 +242,11 @@ main.main { gap: var(--section-separation); }
 .home-timeline, .home-guestbook {
     width: 92%; max-width: var(--site-max); margin: 0 auto; padding: 7rem 0;
 }
-.home-section-title {
+.home-section-title, .page-title {
     font-size: 2.6rem; margin: 0 0 2.4rem; color: var(--card-text-color-main);
     position: relative; padding-left: 1.4rem;
 }
-.home-section-title::before {
+.home-section-title::before, .page-title::before {
     content: ''; position: absolute; left: 0; top: .18em; bottom: .18em;
     width: 5px; border-radius: 3px;
     background: linear-gradient(var(--accent-color), var(--accent-color-darker));
@@ -289,17 +303,6 @@ main.main { gap: var(--section-separation); }
 /* =========================================================
    列表/分类/Timeline 页（统一结构）
    ========================================================= */
-/* 页标题（与首页区块标题同款竖条）*/
-.page-title {
-    font-size: 2.6rem; font-weight: 700; margin: 0 0 2.4rem;
-    color: var(--card-text-color-main); position: relative; padding-left: 1.4rem;
-}
-.page-title::before {
-    content: ''; position: absolute; left: 0; top: .18em; bottom: .18em;
-    width: 5px; border-radius: 3px;
-    background: linear-gradient(var(--accent-color), var(--accent-color-darker));
-}
-
 /* 标题 + 返回 按钮一行 */
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.4rem; }
 .page-head .page-title { margin-bottom: 0; }
@@ -360,7 +363,7 @@ main.main { gap: var(--section-separation); }
 .tl-item:hover .tl-title { color: var(--accent-color); }
 
 /* =========================================================
-   文章列表卡片封面（分类/标签 term 页 + section 兜底）
+   普通 section 兜底列表的卡片封面
    复用主题 .article-list 卡片栈，仅润色封面比例 + 悬浮；
    传图 → 顶部等比封面带，不传图 → 纯文字卡片，二者尺度一致
    ========================================================= */
@@ -388,6 +391,9 @@ main.main { gap: var(--section-separation); }
     .article-list > article .article-image img,
     .article-list > article:hover .article-image img { transition: none; transform: none; }
 }
+
+@import "partials/book-list";
+@import "partials/book-pagination";
 
 /* =========================================================
    文章详情页封面润色（模板已渲染，无图时不命中）
@@ -434,6 +440,7 @@ main.main { gap: var(--section-separation); }
 .tag-cloud-section { margin-top: var(--section-separation); }
 .cloud-title {
     font-size: 2rem; font-weight: 600; margin: 0 0 1.6rem;
+    color: var(--card-text-color-main);
     position: relative; padding-left: 1.4rem;
 }
 .cloud-title::before {
